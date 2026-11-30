@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Séquence automatique pour Demande de stage -->
+    <record id="seq_stage_demande" model="ir.sequence">
+        <field name="name">Séquence Demande Stage</field>
+        <field name="code">stage.demande</field>
+        <field name="prefix">DST-</field>
+        <field name="padding">4</field>
+    </record>
+
+    <!-- Séquence automatique pour Convention de stage -->
+    <record id="seq_stage_convention" model="ir.sequence">
+        <field name="name">Séquence Convention Stage</field>
+        <field name="code">stage.convention</field>
+        <field name="prefix">CONV-</field>
+        <field name="padding">4</field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_stage_demande" model="ir.actions.act_window">
+        <field name="name">Demandes de stage</field>
+        <field name="res_model">stage.demande</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_stage_convention" model="ir.actions.act_window">
+        <field name="name">Conventions de stage</field>
+        <field name="res_model">stage.convention</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- ===================== -->
+    <!-- DEMANDE DE STAGE -->
+    <!-- ===================== -->
+
+    <record id="view_stage_demande_form" model="ir.ui.view">
+        <field name="name">stage.demande.form</field>
+        <field name="model">stage.demande</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_validate" type="object" string="Valider"/>
+                    <button name="action_done" type="object" string="Terminer"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,validated,convention,done"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="etudiant"/>
+                        <field name="type_stage"/>
+                        <field name="date_debut"/>
+                        <field name="date_fin"/>
+                        <field name="convention_id" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_stage_demande_tree" model="ir.ui.view">
+        <field name="name">stage.demande.tree</field>
+        <field name="model">stage.demande</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="etudiant"/>
+                <field name="type_stage"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ===================== -->
+    <!-- CONVENTION DE STAGE -->
+    <!-- ===================== -->
+
+    <record id="view_stage_convention_form" model="ir.ui.view">
+        <field name="name">stage.convention.form</field>
+        <field name="model">stage.convention</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="entreprise"/>
+                        <field name="encadrant"/>
+                        <field name="date_debut"/>
+                        <field name="date_fin"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Demandes associées">
+                            <field name="demande_ids"
+                                   widget="many2many_tags"
+                                   options="{'no_create': True}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_stage_convention_tree" model="ir.ui.view">
+        <field name="name">stage.convention.tree</field>
+        <field name="model">stage.convention</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="entreprise"/>
+                <field name="date_debut"/>
+                <field name="date_fin"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ===================== -->
+    <!-- MENUS -->
+    <!-- ===================== -->
+
+    <menuitem id="menu_stage_root" name="Gestion des stages" sequence="1"/>
+
+    <menuitem id="menu_stage_demande"
+              name="Demandes de stage"
+              parent="menu_stage_root"
+              action="action_stage_demande"
+              sequence="10"/>
+
+    <menuitem id="menu_stage_convention"
+              name="Conventions de stage"
+              parent="menu_stage_root"
+              action="action_stage_convention"
+              sequence="20"/>
+
+</odoo>

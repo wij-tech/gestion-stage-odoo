@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stage_demande,access_stage_demande,model_stage_demande,,1,1,1,1
+access_stage_convention,access_stage_convention,model_stage_convention,,1,1,1,1
